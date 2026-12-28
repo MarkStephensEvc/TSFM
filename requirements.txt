@@ -1,0 +1,30 @@
+--extra-index-url https://download.pytorch.org/whl/cu132
+torch
+# Core & VS Code Notebook Utilities
+ipykernel
+python-dotenv
+pandas[pyarrow]
+numpy
+utilsforecast
+plotly
+matplotlib
+seaborn
+
+# Deep Learning & Hugging Face Backend
+accelerate
+huggingface-hub
+
+#evaluation
+scikit-learn
+skforecast
+statsforecast>=2.0.0
+
+# Time Series Foundation Models
+nixtla>=0.8.0
+chronos-forecasting[text]>=3.0.0
+timesfm[torch]
+boto3   
+
+#adapter
+mlflow
+
