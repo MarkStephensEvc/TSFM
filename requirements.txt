@@ -9,6 +9,9 @@ utilsforecast
 plotly
 matplotlib
 seaborn
+great-tables
+selenium 
+pillow
 
 # Deep Learning & Hugging Face Backend
 accelerate
