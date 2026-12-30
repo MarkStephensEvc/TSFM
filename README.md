@@ -3,7 +3,6 @@
 Monthly forecasts of new electric vehicle sales in Australia, six months ahead. The project compares zero-shot foundation models (Chronos-3, TimesFM-3, TimeGPT) with classical models (ARIMA, ARIMAX, SARIMA) and with AEMO's published EV projections. It uses a rolling-origin backtest, a held-out test year and a decision framework that weighs evidence alongside business factors. It also includes a design for running the chosen model as a monthly Azure pipeline, with AI agents that collect new data and an evaluation agent that checks their work.
 
 ![Chosen model's forecast over actual sales](docs/forecast.png)
-<!-- TODO: save the forecast chart as docs/forecast.png -->
 
 ## Key findings
 
@@ -31,6 +30,7 @@ Pooled over all 25 origins (19 validation, 6 test). Lower WQL and MASE are bette
 | Seasonal naive | benchmark | 0.399 | 1.789 | 0.00 | −38% |
 
 **On validation (Dec 2023–Jun 2025),** three Chronos-3 variants tied at WQL 0.126. The chosen variant had a slightly better MASE (0.572) and coverage (0.86). TimesFM-3 had the best WQL (0.103), but it was ruled out: its intervals were overconfident (coverage 0.65), and its licence is non-commercial.
+![Validation metrics](docs/val_table.png)
 
 **On the test year (Dec 2025–May 2026 origins, scored to Nov 2026),** the chosen model beat seasonal naive (WQL 0.247 against 0.594), but under-forecast by about a third during the fuel shock. The test was run before the final choice and then rerun, so its scores are somewhat optimistic.
 
@@ -52,7 +52,6 @@ AEMO publishes projections of the EV fleet by financial year in each Inputs, Ass
 ## Deployment design
 
 ![Monthly pipeline](docs/pipeline.png)
-<!-- TODO: export the pipeline diagram from the tutorial as docs/pipeline.png -->
 
 The chosen model runs as an Azure Function on a monthly timer (Flex Consumption):
 
@@ -106,7 +105,7 @@ MLOps: a frozen `model_config.json`, monitoring of forecast accuracy and drift, 
 - **TimesFM-3's weights are non-commercial.** It's included for comparison only.
 - **TimeGPT sends your data to Nixtla's API.** Check your data governance before using it.
 - **The Bedrock translator** sends the event notes to Amazon Bedrock. Only the notes are sent, not the sales data.
-- **Sales data:** <!-- TODO: name the sources and whether they can be shared. If not, describe the expected schema here instead. -->
+- **Sales data:** EVC's Vehicle Sales data
 - **AEMO projections** are from AEMO's published IASR workbooks.
 
 ## Limitations and next steps
