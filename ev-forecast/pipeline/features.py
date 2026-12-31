@@ -1,6 +1,13 @@
 import pandas as pd
 import numpy as np
+import json
+import re
 
+CFG = json.load(open("model_config.json"))
+PROFILE_START, DATA_START = CFG["profile_start"], CFG["data_start"]
+CONTEXT_START = CFG["context_start"] 
+MIN_QUARTERS, LAG_QUARTERS = CFG["min_quarters"], CFG["lag_quarters"]
+PROFILE_HALFLIFE = CFG["profile_halflife"]
 
 def _quarter_shares(df, oem, start):
     """One row per quarter from `start`, one column per month position (1, 2, 3): that month's

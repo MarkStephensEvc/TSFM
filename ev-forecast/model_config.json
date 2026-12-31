@@ -1,0 +1,23 @@
+{
+  "model_version": "chronos3-notes-effect-corr-v1",
+  "model": "Chronos-3 (native, +Opus notes effect, intercept-corrected)",
+  "hf_model_id": "amazon/chronos-3-base",
+  "hf_revision": "TODO: the weights' commit hash, so an upstream update can't change the model",
+  "fallback": "TODO: FALLBACK from Part 11, used whenever the model fails",
+  "use_notes": true,
+  "target": "ev",
+  "exog_cols": ["eofy", "december", "january", "tesla_cycle", "byd_cycle", "total_cars"],
+  "profile_start": "2021-01-01",
+  "data_start": "2022-01-01",
+  "context_start": "2021-01-01",
+  "min_quarters": 1,
+  "profile_halflife": 4,
+  "lag_quarters": 1,
+  "horizon": 6,
+  "train_window": null,
+  "quantiles": [0.1, 0.5, 0.9],
+  "translator": {"model_id": "au.anthropic.claude-opus-4-6-v1", "max_tokens": 16000, "max_attempts": 2,
+                 "request_fields": {"output_config": {"effort": "medium"}}},
+  "correction": {"k": 2, "damping": 0.8, "clip": 0.4},
+  "evidence": "TODO: MLflow run id of the selection (Part 15)"
+}
