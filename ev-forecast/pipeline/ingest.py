@@ -19,19 +19,19 @@ class MonthlySales(BaseModel):
     sources: list[HttpUrl] = Field(description="Pages the figures were read from, at least two")
     notes: str = Field(default="", description="Anything uncertain, e.g. sources that disagree")
     
-@model_validator(mode="after") 
-def figures_are_consistent(self):
-    today = datetime.now(ZoneInfo("Australia/Sydney")).date()       # Sydney, like run.py
-    last_month = (today.replace(day=1) - timedelta(days=1)).replace(day=1)
-    if self.month != last_month:                                   # always: the run is for last month only
-        raise ValueError(f"figures are for {self.month:%B %Y}, expected {last_month:%B %Y}")
-    if len(self.sources) < 2:
-        raise ValueError("need at least two sources")
-    if self.ev_sales > self.total_sales:
-        raise ValueError("EV sales exceed all sales")
-    if (self.tesla_sales + self.byd_sales) > self.ev_sales:   
-        raise ValueError("Tesla + BYD exceed EV sales")
-    return self
+    @model_validator(mode="after") 
+    def figures_are_consistent(self):
+        today = datetime.now(ZoneInfo("Australia/Sydney")).date()       # Sydney, like run.py
+        last_month = (today.replace(day=1) - timedelta(days=1)).replace(day=1)
+        if self.month != last_month:                                   # always: the run is for last month only
+            raise ValueError(f"figures are for {self.month:%B %Y}, expected {last_month:%B %Y}")
+        if len(self.sources) < 2:
+            raise ValueError("need at least two sources")
+        if self.ev_sales > self.total_sales:
+            raise ValueError("EV sales exceed all sales")
+        if (self.tesla_sales + self.byd_sales) > self.ev_sales:   
+            raise ValueError("Tesla + BYD exceed EV sales")
+        return self
 
 SYSTEM_PROMPT = """
 You are an expert in EV sales in Australia. You task is to collect

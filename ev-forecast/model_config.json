@@ -16,6 +16,7 @@
   "horizon": 6,
   "train_window": null,
   "quantiles": [0.1, 0.5, 0.9],
+  "notes": {"lookback": 0, "max_events": 4},
   "translator": {"model_id": "au.anthropic.claude-opus-4-6-v1", "max_tokens": 16000, "max_attempts": 2,
                  "request_fields": {"output_config": {"effort": "medium"}}},
   "correction": {"k": 2, "damping": 0.8, "clip": 0.4},
