@@ -7,32 +7,21 @@ Monthly forecasts of new electric vehicle sales in Australia, six months ahead. 
 ## Key findings
 
 - **A foundation model leads overall.** Chronos-3 had the best score when validation and test are pooled (WQL 0.185 against 0.210 for the best classical model), with the best-calibrated intervals.
-- **Text notes help a little, through a workaround.** Chronos-3 can take natural-language notes about events, such as policy changes and model launches. Passing notes switches off four of the model's built-in settings, which costs more accuracy than the notes add. The chosen model adds the notes' measured effect to the native forecast instead, and was never worse than plain Chronos-3.
+- **Text notes help a little, through a workaround.** Chronos-3 can take natural-language notes about events, such as policy changes and model launches. Passing notes switches off four of the model's built-in settings, which costs accuracy and diminishes its effect. The chosen model adds the notes' measured effect to the native forecast instead, and was never worse than plain Chronos-3. A blended and intercepted correct hybrid notes effects model performed the highest overall
 - **Every model under-forecast the 2026 fuel shock.** After the Strait of Hormuz closure, sales stepped up to a new level. All models, AEMO included, forecast too low (pooled bias −9% to −38%). ARIMAX, which adapts fastest, ranked first on the test year after ranking near last on validation.
 - **Rank flips are explained, not acted on.** The model was chosen on validation, before the test was run. The test year's job was to set expectations, not to pick a different model.
 
 ## Results
-
-Pooled over all 25 origins (19 validation, 6 test). Lower WQL and MASE are better. An 80% interval should cover about 70–90% of actuals.
-
-| Model | Kind | WQL | MASE | Coverage (80%) | Bias |
-|---|---|---|---|---|---|
-| **Chronos-3 (native, +notes effect)** (chosen) | foundation | **0.185** | **1.144** | 0.73 | −21% |
-| Chronos-3 (native, no delivery cycles) | foundation | 0.190 | 1.156 | 0.71 | −21% |
-| Chronos-3 (native) | foundation | 0.191 | 1.167 | 0.69 | −22% |
-| TimesFM-3 (no delivery cycles) | foundation | 0.198 | 1.181 | 0.56 | −20% |
-| Chronos-3 + notes | foundation | 0.200 | 1.253 | 0.71 | −25% |
-| ARIMAX | classical | 0.210 | 1.330 | 0.45 | −29% |
-| AEMO projections | external | 0.238 | 1.444 | 0.69 | −9% |
-| SARIMA | classical | 0.241 | 1.459 | 0.69 | −21% |
-| TimeGPT (zero-shot) | foundation | 0.243 | 1.519 | 0.65 | −30% |
-| ARIMA | classical | 0.260 | 1.591 | 0.62 | −23% |
-| Seasonal naive | benchmark | 0.399 | 1.789 | 0.00 | −38% |
+Lower WQL and MASE are better. An 80% interval should cover about 70–90% of actuals.
 
 **On validation (Dec 2023–Jun 2025),** three Chronos-3 variants tied at WQL 0.126. The chosen variant had a slightly better MASE (0.572) and coverage (0.86). TimesFM-3 had the best WQL (0.103), but it was ruled out: its intervals were overconfident (coverage 0.65), and its licence is non-commercial.
 ![Validation metrics](docs/val_table.png)
 
-**On the test year (Dec 2025–May 2026 origins, scored to Nov 2026),** the chosen model beat seasonal naive (WQL 0.247 against 0.594), but under-forecast by about a third during the fuel shock. The test was run before the final choice and then rerun, so its scores are somewhat optimistic.
+Chosen Model is "Chronos-3 (native+Opus notes effect v1)"
+
+**On the test year (Dec 2025–May 2026 origins, scored to Nov 2026),** the chosen model beat seasonal naive (WQL 0.254 against 0.594), but under-forecast by about a third during the fuel shock. The test was run before the final choice and then rerun, so its scores are somewhat optimistic.
+
+A blended model of Chronos-3 notes effect with ARIMAX, with Intercept correction and adaptive intervals performs best overal.  
 
 ## Method
 
