@@ -117,7 +117,16 @@ def covariates_at(origin, n_future, data = None):
     x_future = future_df.set_index("timestamp")[EXOG_COLS].asfreq("ME").iloc[:n_future]
     return x_history, x_future
 
-def note_at(origin, horizon = HORIZON, lookback = 0, max_events=4):
+def load_events(df):
+    """events.csv as note_at reads it, parsed exactly as in Part 8."""
+    df = df.copy()
+    df["announced"] = pd.to_datetime(df["announced"], format="%d/%m/%Y")
+    for col in ("effect_start", "effect_end"):
+        df[col] = pd.to_datetime(df[col], format="%Y-%m") + pd.offsets.MonthEnd(0)
+    df["priority"] = pd.to_numeric(df["priority"])
+    return df
+
+def note_at(origin, events, horizon, lookback = 0, max_events=4):
     """Events known by the origin whose effect overlaps [origin - lookback, origin + horizon]."""
     lo = origin - pd.offsets.MonthEnd(lookback)
     hi = origin + pd.offsets.MonthEnd(horizon)
@@ -131,3 +140,5 @@ def note_at(origin, horizon = HORIZON, lookback = 0, max_events=4):
     for text in pick['text'].head(max_events):
         sentences += [s for s in re.split(r"(?<=\.)\s+", text) if s not in sentences]
     return " ".join(sentences)
+
+
