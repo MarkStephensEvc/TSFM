@@ -1,5 +1,6 @@
 import os
-from datetime import datetime, date, ZoneInfo,timedelta
+from datetime import date, datetime, timedelta
+from zoneinfo import ZoneInfo
 from functools import lru_cache
 import pandas as pd
 from pydantic import BaseModel, Field, HttpUrl, model_validator
@@ -68,7 +69,7 @@ def fetch_month(month: pd.Timestamp, feedback: str = "") -> MonthlySales:
                                              'content':ask}]})
     return result["structured_response"]
 
-def validate(rec: MonthlySales, hist:pd.DataFrame, expected: pd.timestamp) -> list[str]:
+def validate(rec: MonthlySales, hist:pd.DataFrame, expected: pd.Timestamp) -> list[str]:
     """Checks against history, after Pydantic's own checks. An empty list means OK."""
     problems=[]
     if pd.Timestamp(rec.month) != expected:

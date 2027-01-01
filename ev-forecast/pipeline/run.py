@@ -7,7 +7,7 @@ from pipeline.ingest import fetch_month, validate
 from pipeline.events import fetch_events, validate_event, to_rows
 from pipeline.evaluate import collect
 from pipeline.forecast import CFG, forecast
-from pipeline.monitor import score_new_actual          
+#from pipeline.monitor import score_new_actual          
 
 SALES, EVENTS = "data/monthly_sales.csv", "data/events.csv"
 LATEST, HISTORY, REVIEWS = "forecasts/latest.csv", "forecasts/history.csv", "logs/reviews.csv"

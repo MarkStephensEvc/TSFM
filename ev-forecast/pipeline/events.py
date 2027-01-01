@@ -99,7 +99,7 @@ def validate_event(ev: Event, existing: pd.DataFrame, month, today) -> list[str]
     end = pd.to_datetime(ev.effect_end or ev.effect_start, format="%Y-%m") + pd.offsets.MonthEnd(0)        
     if start > hi or end < lo:    
         problems.append("effect falls outside the horizon")
-     same = (existing["effect_start"] == ev.effect_start) & (existing["category"] == ev.category)
+    same = (existing["effect_start"] == ev.effect_start) & (existing["category"] == ev.category)
     if ev.text in set(existing["text"]) or same.any():
         problems.append("duplicates an existing row")
     return problems
