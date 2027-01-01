@@ -17,3 +17,7 @@ boto3==1.45.11
 # forecast: CPU torch from the extra index, Chronos-3 as evaluated
 torch==2.16.0+cpu
 chronos-forecasting[text]>=3.0.0
+#dashboard: plotly, shiny
+plotly==7.3.0
+shiny==1.11.0
+shinywidgets==1.1.0

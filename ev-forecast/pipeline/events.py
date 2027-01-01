@@ -7,6 +7,7 @@ from pydantic import BaseModel, Field, HttpUrl, model_validator
 from langchain.agents import create_agent
 from langchain_tavily import TavilySearch
 from pipeline.llm import chat_model
+from pipeline.features import CFG
 
 RULES = """
     Inclusion policy
