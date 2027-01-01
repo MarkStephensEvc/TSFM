@@ -1,13 +1,18 @@
-import pandas as pd
-import numpy as np
 import json
 import re
+from pathlib import Path
 
-CFG = json.load(open("model_config.json"))
+import numpy as np
+import pandas as pd
+
+root = Path(__file__).resolve().parents[1]
+CFG = json.load(open(root / "model_config.json"))
 PROFILE_START, DATA_START = CFG["profile_start"], CFG["data_start"]
 CONTEXT_START = CFG["context_start"] 
 MIN_QUARTERS, LAG_QUARTERS = CFG["min_quarters"], CFG["lag_quarters"]
 PROFILE_HALFLIFE = CFG["profile_halflife"]
+HORIZON = CFG["horizon"]
+EXOG_COLS = CFG["exog_cols"]
 
 def _quarter_shares(df, oem, start):
     """One row per quarter from `start`, one column per month position (1, 2, 3): that month's
@@ -93,6 +98,14 @@ def martketshare(df: pd.DataFrame) -> pd.DataFrame:
     out["ev_marketshare"] = (out['ev']/out['total_cars']).astype(float)
     return out
 
+def add_future_total_cars(context_df: pd.DataFrame, future_df: pd.DataFrame) -> pd.DataFrame:
+    """The notebook's future total_cars: the mean of the same month 12 and 24 months earlier."""
+    totalcars = context_df.set_index("timestamp")["total_cars"]
+    months = future_df["timestamp"]
+    last_year = totalcars.reindex(months - pd.offsets.MonthEnd(12)).values
+    two_years = totalcars.reindex(months - pd.offsets.MonthEnd(24)).values
+    return future_df.assign(total_cars=np.nanmean([last_year, two_years], axis=0))
+
 def build_target_covariates_at(df: pd.DataFrame, origin, horizon,oems=("tesla", "byd"), start=PROFILE_START):
     """Context and future frames for one forecast origin, using only data up to the origin."""
     hist = df[(df["timestamp"] <= origin) & (df["timestamp"] >= start)]
@@ -103,19 +116,6 @@ def build_target_covariates_at(df: pd.DataFrame, origin, horizon,oems=("tesla", 
     
     return context_df, future_df
 
-def covariates_at(origin, n_future, data = None):
-    """Covariates for one origin, from data up to the origin only"""
-    d = df if data is None else data
-    context_df, future_df = build_target_covariates_at(d, origin, horizon = HORIZON )
-    #total cars feature, smoothed average over previous 2 years
-    totalcars = context_df.set_index("timestamp")["total_cars"]
-    months = future_df["timestamp"]
-    last_year = totalcars.reindex(months - pd.offsets.MonthEnd(12)).values
-    two_years = totalcars.reindex(months - pd.offsets.MonthEnd(24)).values
-    future_df = future_df.assign(total_cars = np.nanmean([last_year,two_years],axis=0))
-    x_history = context_df.set_index("timestamp")[EXOG_COLS].asfreq("ME")
-    x_future = future_df.set_index("timestamp")[EXOG_COLS].asfreq("ME").iloc[:n_future]
-    return x_history, x_future
 
 def load_events(df):
     """events.csv as note_at reads it, parsed exactly as in Part 8."""

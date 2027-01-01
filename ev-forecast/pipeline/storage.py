@@ -26,7 +26,7 @@ def append_csv(df, path):
 def write_text(text, path):
     container.upload_blob(get_path(path),text, overwrite=True)
     
-def read_text(text, path):
+def read_text(path):
     return container.download_blob(get_path(path)).readall().decode()
 
 def exists(path):

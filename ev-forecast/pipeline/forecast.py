@@ -8,9 +8,8 @@ from botocore.config import Config
 from chronos import Chronos3Pipeline
 from chronos.chronos3.text import BedrockTranslator, ForecastTexts
 from pipeline import storage
-from pipeline.features import build_target_covariates_at, load_events, note_at
+from pipeline.features import CFG, build_target_covariates_at, add_future_total_cars, load_events, note_at
 
-CFG = json.load(open("model_config.json"))
 EVENTS = "data/events.csv"
 ITEM_ID = "au"  
 
@@ -36,6 +35,7 @@ def build_frames(hist):
     """Context and future frames at the latest month, exactly as the evaluation built them."""
     hist = hist.assign(item_id=ITEM_ID)               # the CSV in Blob has no item_id column
     ctx, fut = build_target_covariates_at(hist, origin=hist["timestamp"].max(), horizon=CFG["horizon"])
+    fut = add_future_total_cars(ctx, fut)
     cols = ["item_id", "timestamp"] + CFG["exog_cols"]
     ctx = ctx.tail(CFG["train_window"]) if CFG["train_window"] else ctx   # null for Chronos-3: full history
     return ctx[cols + [CFG["target"]]], fut[cols]
