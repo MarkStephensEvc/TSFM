@@ -2,7 +2,7 @@ import azure.functions as func
 import datetime
 import json
 import logging
-import pipeline.run import run_monthly
+from pipeline.run import run_monthly
 
 app = func.FunctionApp()
 
