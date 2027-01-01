@@ -4,7 +4,7 @@ from azure.identity import DefaultAzureCredential
 from azure.storage.blob import BlobServiceClient
 
 #Managed Identity in Azure
-service = BlobServiceClient(os.environ["BLOB_ACCOUNT_URL"], credential=DefaultAzureCredential())
+service = BlobServiceClient(os.environ["BLOB_ACCOUNT_URL"], credential=os.environ["AZURE_CLIENT_ID"])
 container = service.get_container_client(os.environ["BLOB_CONTAINER"])
 prefix = os.environ.get("BLOB_PREFIX", "").strip("/")
 
