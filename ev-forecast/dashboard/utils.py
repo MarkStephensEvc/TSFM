@@ -3,24 +3,17 @@ from pathlib import Path
 import plotly.express as px
 import plotly.graph_objects as go
 import pandas as pd
-from config import TEAL, GREEN, BAND, NAVY, GREY, LIGHT, GRID, FONT
+# in Azure: read from Blob Storage
+
+from config import (TEAL, GREEN, BAND, NAVY,
+                    GREY, LIGHT, GRID, FONT,
+                    container, prefix
+                    )
 
 
-if os.environ.get("BLOB_ACCOUNT_URL"):                       # in Azure: read from Blob Storage
-    from azure.identity import DefaultAzureCredential
-    from azure.storage.blob import BlobServiceClient
-    # The user-assigned managed identity in Azure (AZURE_CLIENT_ID picks it); your az login locally
-    credential = DefaultAzureCredential(managed_identity_client_id=os.environ.get("AZURE_CLIENT_ID"))
-    _service = BlobServiceClient(os.environ["BLOB_ACCOUNT_URL"], credential=credential)
-    _container = _service.get_container_client(os.environ["BLOB_CONTAINER"])
-    _prefix = os.environ.get("BLOB_PREFIX", "").strip("/")       # the same folder the pipeline writes to
-    
-    def read_csv(path, **kw):
-        blob = f"{_prefix}/{path}" if _prefix else path
-        return pd.read_csv(io.BytesIO(_container.download_blob(blob).readall()), **kw)
-else:                                                         # locally: read files from ./sample
-    def read_csv(path, **kw):
-        return pd.read_csv(os.path.join("sample", os.path.basename(path)), **kw)
+def read_csv(path, **kw):
+    blob = f"{prefix}/{path}" if prefix else path
+    return pd.read_csv(io.BytesIO(container.download_blob(blob).readall()), **kw)
 
 
 def make_chart(hist, fc, years=3):
