@@ -55,7 +55,8 @@ ENV/
 # *.pt
 # *.pth
 # *.onnx
-
+mlflow.db
+mlruns/
 # ==========================================
 # Editors & IDEs (VS Code, PyCharm, etc.)
 # ==========================================

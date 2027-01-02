@@ -10,6 +10,9 @@ from utils import read_csv, make_chart, accuracy, make_past_chart
 from config import TEAL, GREEN, BAND, NAVY
 
 
+def tile(value, label, note):
+    return ui.div(ui.div(value, class_="evc-tile-value"), ui.div(label, class_="evc-tile-label"),
+                  ui.div(note, class_="evc-tile-note"), class_="evc-tile")
 
 
 app_ui = ui.page_fluid(
@@ -39,12 +42,11 @@ app_ui = ui.page_fluid(
         ),
         id="tabs",
     ),
-    ui.p("Source: monthly new vehicle sales, Electric Vehicle Council and FCAI VFACTS. "   # TODO: your wording
+    ui.p("Source: monthly new vehicle sales, Electric Vehicle Council and public data."  
          "New EVs are battery electric vehicles. The forecast is updated monthly.", class_="evc-source"),
     title="EV sales forecast",
 )
     
-
 def server(input, output, session):
     @reactive.calc
     def data():
@@ -63,8 +65,8 @@ def server(input, output, session):
     def subtitle():
         hist, _ = data()
         return (f"New battery electric vehicles sold each month, to {hist['timestamp'].max():%B %Y}, and the "
-                f"forecast for the next six months. The shaded band is the 80% range: the forecast expects "
-                f"sales to fall inside it four months in five.")
+                f"forecast for the next six months. The shaded band is the 80% range."
+        )
     
     @render_plotly
     def chart():
@@ -79,6 +81,27 @@ def server(input, output, session):
         except Exception:                                     # not there until the first month is scored
             perf = pd.DataFrame()
         return accuracy(perf)
+    
+    @render.ui
+    def tiles():
+        a = acc()
+        if a is None:
+            return ui.p("Accuracy appears here once the first live forecasts have been checked against "
+                        "actual sales.", class_="evc-empty")
+        lean = "high" if a["bias"] > 0 else "low"
+        skill = ("Not enough history yet" if a["skill"] is None else
+                 f"{abs(a['skill']):.0f}% {'smaller' if a['skill'] >= 0 else 'larger'}")
+        return ui.div(
+            tile(f"{a['inside']} of {a['months']}", "months inside the 80% range",
+                 "One month ahead. The aim is about 8 in 10."),
+            tile(f"{a['mape']:.1f}%", "typical miss next month",
+                 "The average gap between the forecast and actual sales."),
+            tile(f"{abs(a['bias']):.1f}% {lean}", "average lean",
+                 "Whether forecasts tend to run high or low."),
+            tile(skill, "errors than last year's figure",
+                 "Compared with simply repeating the same month last year."),
+            class_="evc-tiles",
+        )
     
     @render_plotly
     def past_chart():

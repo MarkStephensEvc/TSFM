@@ -54,17 +54,45 @@ body {
   max-width: 62ch;
 }
 
-/* Years slider (Shiny's ion.rangeSlider) */
-.evc-controls {
-  max-width: 360px;
-  margin-bottom: 4px;
+/* Chart and its source line */
+.evc-chart {
+  margin: 0 0 4px;
 }
 
-.evc-controls label {
+.evc-tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  margin: 4px 0 8px;
+}
+
+.evc-tile {
+  background: var(--evc-soft);
+  border-top: 3px solid var(--evc-teal);
+  border-radius: var(--evc-radius);
+  padding: 16px 18px;
+}
+
+.evc-tile-value {
+  color: var(--evc-navy);
+  font-size: 1.9rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.evc-tile-label {
   color: var(--evc-navy);
   font-weight: 600;
-  font-size: 0.9rem;
+  font-size: 0.95rem;
+  margin-top: 6px;
 }
+
+.evc-tile-note {
+  color: var(--evc-grey);
+  font-size: 0.85rem;
+  margin-top: 4px;
+}
+
 
 .irs--shiny .irs-bar {
   background: var(--evc-teal);

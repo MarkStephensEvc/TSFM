@@ -50,11 +50,6 @@ def make_chart(hist, fc, years=3):
     fig.add_annotation(x=day(last_t), y=last_y, text=f"<b>{last_t:%b %Y}  {last_y:,.0f}</b>",     # the latest actual
                        showarrow=False, xanchor="right", yanchor="bottom", xshift=-10, yshift=10,
                        font=dict(color=NAVY, size=14))
-    fig.add_annotation(x=day(end["timestamp"]), y=end["q50"], showarrow=False, xanchor="left", xshift=12,
-                       text=f"<b>Forecast  {end['q50']:,.0f}</b>", font=dict(color=TEAL, size=17))
-    fig.add_annotation(x=day(end["timestamp"]), y=end["q50"], showarrow=False, xanchor="left", xshift=12,
-                       yshift=-22, font=dict(color=GREY, size=13),
-                       text=f"80% range {end['q10']:,.0f} to {end['q90']:,.0f}")
     mid = fc.iloc[len(fc) // 2]                                       # the callout points at the band's middle
     fig.add_annotation(x=day(mid["timestamp"]), y=mid["q90"], ax=-150, ay=-70, showarrow=True,
                        text="<b>Forecast for the<br>next six months</b>", align="center",
@@ -121,3 +116,4 @@ def make_past_chart(hist, one):
         yaxis=dict(title=None, tickformat=",", rangemode="tozero", gridcolor=GRID, zeroline=False),
     )
     return fig
+
