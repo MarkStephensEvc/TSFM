@@ -1,18 +1,24 @@
-import json, logging, uuid
+import json, logging, uuid, os
 import numpy as np
 import pandas as pd
+from pathlib import Path
 from pipeline import storage
 from pipeline.correct import correction_factor, apply_correction
 from pipeline.ingest import fetch_month, validate
 from pipeline.events import fetch_events, validate_event, to_rows
 from pipeline.evaluate import collect
 from pipeline.forecast import CFG, forecast
-#from pipeline.monitor import score_new_actual          
+from pipeline.monitor import score_new_actual          
 
 SALES, EVENTS = "data/monthly_sales.csv", "data/events.csv"
 LATEST, HISTORY, REVIEWS = "forecasts/latest.csv", "forecasts/history.csv", "logs/reviews.csv"
 
+VERSION_FILE = Path(__file__).resolve().parents[1] / "VERSION"
+CODE_VERSION = VERSION_FILE.read_text().strip() if VERSION_FILE.exists() else "local"                   
+
 def run_monthly():
+    if os.environ.get("MONITOR_TEST_ALERT") == "1":
+        logging.error("MONITOR ALERT: test alert; remove the MONITOR_TEST_ALERT setting")
     run_id = uuid.uuid4().hex[:8]
     today = pd.Timestamp.now(tz="Australia/Sydney").normalize().tz_localize(None)
     month = today - pd.offsets.MonthEnd(1)             # last complete month = the new origin
@@ -63,7 +69,8 @@ def run_monthly():
     raw = forecast(hist)                                   # the model's own forecast, with h
     corr = correction_factor(month, hist, CFG)             # from misses known at this origin, before this run is saved
     logging.info("Correction for %s: x%.3f", f"{month:%b %Y}", np.exp(corr))
-    fc = apply_correction(raw, corr).assign(origin=month, run_id=run_id, model_version=CFG["model_version"])
+    fc = apply_correction(raw, corr).assign(origin=month, run_id=run_id, model_version=CFG["model_version"],
+                                            code_version=CODE_VERSION)
     storage.write_csv(fc, LATEST)
     storage.append_csv(fc, HISTORY)
     return {"run_id": run_id, "origin": f"{month:%Y-%m}", "months_of_context": len(hist)}

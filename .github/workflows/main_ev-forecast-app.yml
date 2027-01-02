@@ -29,7 +29,10 @@ jobs:
           client-id: ${{ secrets.AZUREAPPSERVICE_CLIENTID_5B38BE5C6E7E4E178201E5FEE9BA1CF7 }}
           tenant-id: ${{ secrets.AZUREAPPSERVICE_TENANTID_A9764167279249928EAA7E4A8C7377FB }}
           subscription-id: ${{ secrets.AZUREAPPSERVICE_SUBSCRIPTIONID_EA1933FCEC304BDAAF1CE719238FFD6B }}
-
+      
+      - name: Record the commit
+        run: echo "${{ github.sha }}" > ev-forecast/VERSION 
+      
       - name: Deploy to Azure Functions
         uses: Azure/functions-action@v1
         with:

@@ -26,6 +26,9 @@ local.settings.json
 backfill.py
 requirements-lock.txt
 
+#ML files
+VERSION/
+
 node_modules
 dist
 test/

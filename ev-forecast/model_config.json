@@ -18,6 +18,6 @@
   "notes": {"lookback": 0, "max_events": 4},
   "translator": {"model_id": "au.anthropic.claude-opus-4-6-v1", "max_tokens": 16000, "max_attempts": 2,
                  "request_fields": {"output_config": {"effort": "medium"}}},
-  "correction": {"k": 2, "damping": 0.8, "clip": 0.4},
-  "evidence": "TODO: MLflow run id of the selection (Part 15)"
+  "correction": {"k": 2, "damping": 0.7, "clip": 0.3},
+  "evidence": "846769ec7abb417cb6a4a7529f5f2341"
 }

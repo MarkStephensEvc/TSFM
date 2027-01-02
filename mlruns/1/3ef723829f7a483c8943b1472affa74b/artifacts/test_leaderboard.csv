@@ -1,0 +1,32 @@
+,model,MASE,WQL,coverage_80,bias_pct,skill_WQL,total_ape
+5,"Blend (corrected, adaptive intervals)",2.541,0.185,0.528,-0.267,0.688,0.277
+4,Blend (corrected),2.541,0.199,0.472,-0.267,0.665,0.277
+2,ARIMAX,2.667,0.202,0.472,-0.276,0.66,0.284
+19,"Chronos-3 notes effect (corrected, adaptive intervals)",2.387,0.207,0.444,-0.241,0.651,0.257
+15,Chronos-3 notes effect (corrected),2.387,0.209,0.472,-0.241,0.648,0.257
+18,Chronos-3 notes effect (corrected) v4,2.443,0.213,0.417,-0.254,0.642,0.269
+6,Blend: Chronos-3 + ARIMAX,2.794,0.22,0.389,-0.306,0.63,0.314
+16,Chronos-3 notes effect (corrected) v2,2.593,0.222,0.417,-0.278,0.627,0.291
+17,Chronos-3 notes effect (corrected) v3,2.707,0.23,0.417,-0.295,0.613,0.307
+24,SARIMA,3.29,0.237,0.472,-0.353,0.602,0.361
+0,AEMO,2.518,0.238,0.0,-0.257,0.599,0.249
+8,Chronos-3 (native+Opus notes effect v1),3.015,0.254,0.333,-0.336,0.572,0.343
+9,Chronos-3 (native+Opus notes effect v2),2.918,0.255,0.139,-0.324,0.57,0.332
+10,"Chronos-3 (native, no cycles)",2.963,0.256,0.361,-0.326,0.568,0.337
+7,Chronos-3 (native),3.01,0.26,0.333,-0.332,0.562,0.343
+20,Chronos-3+notes (Opus med thinking),3.33,0.275,0.306,-0.374,0.537,0.378
+22,Chronos-3+notes (no cycles),3.369,0.278,0.306,-0.379,0.532,0.382
+21,Chronos-3+notes (Sonnet no thinking),3.375,0.279,0.306,-0.379,0.531,0.383
+11,"Chronos-3 (native, no total_cars)",3.35,0.279,0.333,-0.371,0.53,0.381
+12,"Chronos-3 (native, same setting no text)",3.417,0.291,0.306,-0.38,0.51,0.388
+13,Chronos-3 (skforecast),3.381,0.293,0.222,-0.378,0.506,0.384
+14,"Chronos-3 (skforecast, no cycles)",3.374,0.294,0.25,-0.377,0.506,0.383
+29,TimesFM-3 (no cycles),3.398,0.298,0.278,-0.38,0.498,0.384
+1,ARIMA,3.46,0.3,0.306,-0.376,0.495,0.391
+23,Chronos-3+notes (no total_cars),3.641,0.302,0.194,-0.41,0.492,0.413
+28,TimesFM-3,3.46,0.304,0.278,-0.386,0.488,0.391
+30,TimesFM-3 (no total_cars),3.596,0.324,0.222,-0.402,0.455,0.406
+3,ARIMAX (no total_cars),3.975,0.33,0.278,-0.443,0.445,0.451
+27,TimeGPT (zero-shot),3.932,0.339,0.222,-0.441,0.429,0.445
+26,TimeGPT (fine-tuning),3.903,0.398,0.028,-0.437,0.33,0.442
+25,SeasonalNaive,5.221,0.594,0.0,-0.594,0.0,0.59
